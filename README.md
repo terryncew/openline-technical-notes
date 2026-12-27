@@ -22,6 +22,8 @@ The notes are a dated technical assessment of the pinned draft.
   appendix for the comment.
 - [aaif-authority-at-dispatch-evidence.md](aaif-authority-at-dispatch-evidence.md) — December 26 source-pinned comparison of receiver decisions, effect closure, revocation, provider replacement and the proposed AAIF delegated-authority cases.
 
+- [AAIF Round 2 evidence assessment](aaif-round2-assessment/README.md) — executable, source-pinned assessment of eleven external case records with a separate direct reader and reproducible artifact checks.
+
 Nothing here is a conformance claim, a product pitch, or a request for
 endorsement. Each note states what was checked, what the evidence shows,
 and where the gaps are.

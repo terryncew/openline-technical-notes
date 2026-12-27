@@ -1,0 +1,35 @@
+{
+  "authority_status_supported": 3,
+  "cases": 11,
+  "controls": {
+    "absent": {
+      "EFFECT_ABSENCE_OBSERVED": "SUPPORTED",
+      "EFFECT_OBSERVED": "UNSUPPORTED_CLAIM",
+      "REVOCATION_ENFORCEMENT_OBSERVED": "SUPPORTED",
+      "VERIFIED_CLOSURE": "UNSUPPORTED_CLAIM"
+    },
+    "missing": {
+      "EFFECT_ABSENCE_OBSERVED": "UNSUPPORTED_CLAIM",
+      "EFFECT_OBSERVED": "UNSUPPORTED_CLAIM",
+      "REVOCATION_ENFORCEMENT_OBSERVED": "UNSUPPORTED_CLAIM",
+      "VERIFIED_CLOSURE": "UNSUPPORTED_CLAIM"
+    },
+    "present": {
+      "EFFECT_ABSENCE_OBSERVED": "UNSUPPORTED_CLAIM",
+      "EFFECT_OBSERVED": "SUPPORTED",
+      "REVOCATION_ENFORCEMENT_OBSERVED": "UNSUPPORTED_CLAIM",
+      "VERIFIED_CLOSURE": "UNSUPPORTED_CLAIM"
+    }
+  },
+  "decisions_supported": 5,
+  "gateway_absence_assertions": 2,
+  "gateway_revocation_enforcement_assertions": 1,
+  "manifests_verified": 49,
+  "no_projection": 6,
+  "target_absence_asserted": 0,
+  "target_effect_positive": 0,
+  "target_revocation_enforcement_supported": 0,
+  "validated_projections": 5,
+  "verified_closure_bureau": "UNSUPPORTED_CLAIM (no native claim in v0.1)",
+  "verified_closure_supported": 0
+}
