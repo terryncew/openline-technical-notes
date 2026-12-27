@@ -96,3 +96,33 @@ The effect-closure distinction is also a previously submitted LF Decentralized T
 For a future independently operated comparison, use the same fixed grant and effect identifier across implementations. Record (a) the authenticated current authorization version and status evidence used at the receiver, (b) dispatch decision, (c) authoritative effect count, and (d) closure or explicitly unresolved status. Repeat after revocation, stale-status rollback and receiver restart. Include an authorized control so denying everything cannot pass. Preserve genuine gaps, including any unobserved effect, and record timing separately from correctness.
 
 Any evaluation of this work should cite the exact source pin, case, input, expected outcome, observable output and residual uncertainty. Counterexamples or competing implementations are welcome under the same criteria. No classification here constitutes conformance to an unratified comparison appendix.
+
+
+---
+
+## Dated qualification supplement — December 26, 2026 (later portfolio review)
+
+The original note above and the [version cited in the AAIF discussion](https://github.com/terryncew/openline-technical-notes/blob/b6c3bc5a3aa1e1abf1dcc541a3b91eb657f164c4/aaif-authority-at-dispatch-evidence.md) are preserved. This supplement identifies additional already-public evidence and tooling for the proposed minimum observation requirements. It is a source-pinned documentary comparison, not a fresh execution or standards certification.
+
+**An implementation-independent evaluator already exists.** OpenLine Bureau's published conformance kit accepts a minimal receipt emitted by any receiver, without requiring OpenLine internals. Its [claim taxonomy](https://github.com/terryncew/openline-bureau/blob/378aa99687cf98018f6042a715a0e19a19ad097c/conformance/claims.md) distinguishes current authority, dispatch decision, observed effect and post-revocation enforcement. A denial without effect evidence supports a decision claim only. The kit distinguishes an assertion that an effect was absent from independently verified absence. A successful validation is structural evidence, not authentication or a new observation of the effect.
+
+The [pinned public evidence collection](https://github.com/terryncew/openline-bureau/blob/378aa99687cf98018f6042a715a0e19a19ad097c/PUBLIC_EVIDENCE.md) reports validation of seven frozen experiment bundles and 42 derived receipts, preserving terminal classifications and original source bytes. Unknown and failed results remain visible. The bundled unsigned projections do not establish authenticity. The [reader and reference receiver](https://github.com/terryncew/openline-bureau/blob/378aa99687cf98018f6042a715a0e19a19ad097c/conformance/README.md) can be exercised against the pinned source with Python's standard library:
+
+```sh
+git clone https://github.com/terryncew/openline-bureau.git
+cd openline-bureau
+git checkout 378aa99687cf98018f6042a715a0e19a19ad097c
+python3 -m bureau.evidence public-evidence
+python3 -m bureau.validate conformance/examples/05-partial-receipt.json --claim REVOCATION_ENFORCEMENT_OBSERVED
+python3 -m bureau.conformance conformance/examples/
+```
+
+The partial-receipt step intentionally asks for an unsupported claim; a nonzero status is the correct refusal, not a failed installation. These commands concern the published conformance layer, not a new independently operated external resource.
+
+**Receiver-boundary verification has a portable challenge.** The [frozen consequence-gate contract](https://github.com/terryncew/openline-kill-switch/blob/a303796745164e3c186d7a45cc090004afdc8e7f/portable/README.md) was exercised in two materially separate reference implementations (lock-guarded file store and SQLite), with the same seven covered path outcomes. Two especially discriminating cases are a stale receiver that locally admits an action after STOP and work admitted before STOP that attempts to finalize afterward. Both are refused at the final effect boundary in the reference experiment. The original [claim record](https://github.com/terryncew/openline-kill-switch/blob/a303796745164e3c186d7a45cc090004afdc8e7f/CLAIM.md) reports 20 bounded STOP-versus-finalize trials and no forbidden orderings, at a local trusted shared serialization boundary. This is portability across two separately implemented mechanisms, not proof of global cancellation or independent organizational validation.
+
+**Later receiver qualification makes the boundary more concrete.** November's [Living Projects release record](https://github.com/terryncew/openline-living-projects/blob/e3234b643040a80916fbc47a1240f38641da916c/RELEASE_NOTES.md) documents 203 passing and three skipped bundled tests, plus 27/27 separate adversarial checks against the repaired tree. Those checks include malformed signed caps, valid local effects and zero effect-row increase on refusal. Two scripted disruptions, revocation, replacement and preservation of unrelated work were exercised. The conventional comparison achieved parity on the scored admission/refusal/retry/revocation outcomes. This is broader local receiver qualification, not a new live provider or independent resource experiment.
+
+**A bypass control is essential.** The [public Receipt Gate Fire Drill](https://github.com/terryncew/openline-receipt-gate/blob/cfc805faa1e8b79f0711809e079aa2d5d71b8bd1/README.md) reports that OpenLine and a competent JWT-based comparator both refused four out of four protected attempts after revocation and both allowed a direct unguarded SQLite write. This is evidence for testing the actual effect boundary, not evidence that one authorization format is inherently superior.
+
+Together these records supply an implementation-neutral claim vocabulary, adversarial challenge and verified historical evidence that a comparison may reuse. They support the methodological contribution: an authority decision and an external consequence are different claims, and a final receiver gate must cover the path to the effect. None of these local or documentary qualifications supersedes the actual GitHub mutation described above, upgrades its unresolved signed closure to a pass, or establishes matched overall superiority. The next independent comparison should apply the same protected-operation, positive-effect, stale-authority, replay, lost-acknowledgement and bypass obligations to all participating implementations.
