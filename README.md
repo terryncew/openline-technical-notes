@@ -20,6 +20,7 @@ The notes are a dated technical assessment of the pinned draft.
   Control working draft (draft dated October 12, 2026, for the comment window that closed October 30, 2026).
 - [poc-appendix.md](poc-appendix.md) — Requirement-by-requirement technical
   appendix for the comment.
+- [aaif-authority-at-dispatch-evidence.md](aaif-authority-at-dispatch-evidence.md) — December 26 source-pinned comparison of receiver decisions, effect closure, revocation, provider replacement and the proposed AAIF delegated-authority cases.
 
 Nothing here is a conformance claim, a product pitch, or a request for
 endorsement. Each note states what was checked, what the evidence shows,
